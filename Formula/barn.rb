@@ -13,26 +13,26 @@ class Barn < Formula
   on_macos do
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/barn/releases/download/v1.4.0/barn_1.4.0_darwin_arm64.tar.gz"
-      sha256 "356e5a3e47335c6c96091d656a5564292fd03d30e03dd99ccc519adb66dcf38f"
+      url "https://github.com/pgsty/barn/releases/download/v1.5.0/barn_1.5.0_darwin_arm64.tar.gz"
+      sha256 "72dc6599a62ae1441d23de46ff1aefa97463f799f3d9c8edf3f9d3e4eac03225"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/barn/releases/download/v1.4.0/barn_1.4.0_darwin_amd64.tar.gz"
-      sha256 "4c16e802df9f23cff4968cf785811bd153935cc7727c98f4f3a4f4eb34f5e9e6"
+      url "https://github.com/pgsty/barn/releases/download/v1.5.0/barn_1.5.0_darwin_amd64.tar.gz"
+      sha256 "c14409fd123906fa0f50be32a4da40c9ed057afff0940f0badb2fc49ce8c3623"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/barn/releases/download/v1.4.0/barn_1.4.0_linux_arm64.tar.gz"
-      sha256 "253b7f908847dc629a8773481b976b9d7e28479218244c8ad2bd37b84ffe3a2b"
+      url "https://github.com/pgsty/barn/releases/download/v1.5.0/barn_1.5.0_linux_arm64.tar.gz"
+      sha256 "bae462099faea20cca7dedd4bc61a82a46713f85fae509d25624f89c02ba03e1"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/barn/releases/download/v1.4.0/barn_1.4.0_linux_amd64.tar.gz"
-      sha256 "55f6d6576b8e43b82681224c19157480750654b5d0d455101ce191f70887832a"
+      url "https://github.com/pgsty/barn/releases/download/v1.5.0/barn_1.5.0_linux_amd64.tar.gz"
+      sha256 "dabf379f0eb974e2c9f9a58d00435424206c030eb72dc60fd4a330a91736682d"
     end
   end
 
