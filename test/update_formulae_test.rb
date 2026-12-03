@@ -27,8 +27,8 @@ class UpdateFormulaeTest
   def test_catalog_contains_the_release_formula_set
     expected = %w[
       agentsview alertmanager barn blackbox-exporter headscale kafka-exporter kes loki-canary mcli mongodb-exporter
-      mtail mysqld-exporter nginx-exporter pg-exporter pg-timetable pgbackrest-exporter pgbot pggo pgschema pgterm pig
-      pushgateway redis-exporter
+      mtail mysqld-exporter nginx-exporter pg-exporter pg-timetable pgbackrest-exporter pgbot pgext pggo pgschema
+      pgterm pig pushgateway redis-exporter
       sabiql silo silo-console sow sql-studio stalwart tigerbeetle victoria-traces zfs-exporter
     ]
     assert_equal expected.sort, configs.keys.sort
@@ -58,6 +58,34 @@ class UpdateFormulaeTest
     assert_equal "1.0.0", barn.version_for("v1.0.0")
     assert_equal "barn_1.0.0_darwin_arm64.tar.gz",
                  barn.asset_name("v1.0.0", platform("darwin_arm64"))
+  end
+
+  def test_release_selector_uses_versions_instead_of_publication_order
+    client = PgstyInfra::GitHubClient.new(token: "test")
+    cases = {
+      "loki-canary" => [%w[v3.6.20 v3.7.9 v3.7.10 v3.6.19], "v3.7.10"],
+      "tigerbeetle" => [%w[0.16.99 0.17.9 0.17.10], "0.17.10"],
+      "mcli"        => [%w[RELEASE.2026-10-26T00-00-00Z RELEASE.2026-11-09T00-00-00Z],
+                        "RELEASE.2026-11-09T00-00-00Z"],
+      "pgext"       => [%w[v1.5.0+build.2 v1.5.1 v1.5.0+build.10], "v1.5.1"],
+    }
+    cases.each do |name, (tags, expected)|
+      client.define_singleton_method(:get_json) do |_uri|
+        tags.map { |tag| { "tag_name" => tag, "assets" => [{}] } }
+      end
+      assert_equal expected, client.latest_release(configs.fetch(name)).fetch("tag_name")
+    end
+
+    config = configs.fetch("barn").dup
+    config.allow_prerelease = true
+    client.define_singleton_method(:get_json) do |_uri|
+      [
+        { "tag_name" => "v1.1.0-rc.2", "prerelease" => true, "assets" => [{}] },
+        { "tag_name" => "v1.1.0", "assets" => [{}] },
+        { "tag_name" => "v1.1.0-rc.10", "prerelease" => true, "assets" => [{}] },
+      ]
+    end
+    assert_equal "v1.1.0", client.latest_release(config).fetch("tag_name")
   end
 
   def test_barn_release_selector_excludes_future_prereleases_and_drafts

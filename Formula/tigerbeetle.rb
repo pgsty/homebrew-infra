@@ -9,26 +9,26 @@ class Tigerbeetle < Formula
   on_macos do
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.17.9/tigerbeetle-universal-macos.zip"
-      sha256 "4e085eaffc66c2ed82e7f94a8137c468256d2fb0b35152ccf903cc6676c22940"
+      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.18.0/tigerbeetle-universal-macos.zip"
+      sha256 "004bc35ab0eeb9543810f527cd92ff523a3569c0b5c9efc076c8bf7526e68235"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.17.9/tigerbeetle-universal-macos.zip"
-      sha256 "4e085eaffc66c2ed82e7f94a8137c468256d2fb0b35152ccf903cc6676c22940"
+      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.18.0/tigerbeetle-universal-macos.zip"
+      sha256 "004bc35ab0eeb9543810f527cd92ff523a3569c0b5c9efc076c8bf7526e68235"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.17.9/tigerbeetle-aarch64-linux.zip"
-      sha256 "413994920fe48b04f5aa86895b7a1d9d98d14803b29d4e91d2a6d0098fff4ef2"
+      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.18.0/tigerbeetle-aarch64-linux.zip"
+      sha256 "649100f819367e512b75e995ee7bd3043323b467ddf3f890b6a1964de28d01a9"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.17.9/tigerbeetle-x86_64-linux.zip"
-      sha256 "af71f2c0057e3b409bf79940fa94894b738187b0d4f1e711097bca15df5d8cd4"
+      url "https://github.com/tigerbeetle/tigerbeetle/releases/download/0.18.0/tigerbeetle-x86_64-linux.zip"
+      sha256 "cef82bad3ddedaddb69f9f09f6fdde317c81702a8d4d40647557982bf37577bd"
     end
   end
 

@@ -13,8 +13,10 @@ git diff -- Formula
 ./scripts/check.sh
 ```
 
-The updater selects the newest eligible non-draft GitHub Release with binary
-assets, requires all four supported OS/CPU assets, reads their GitHub-computed
+The updater selects the highest eligible release version with binary assets,
+excluding drafts and prereleases. It compares versions rather than publication
+dates, so a later maintenance-branch release cannot displace a newer version.
+It requires all four supported OS/CPU assets, reads their GitHub-computed
 SHA-256 digests, and only then rewrites Formula files. An empty, source-only
 Release is skipped with a warning; a non-empty Release that is missing a
 required platform asset still fails the update, so the tap never invents a

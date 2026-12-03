@@ -7,6 +7,7 @@ require "json"
 require "net/http"
 require "open3"
 require "optparse"
+require "rubygems/version"
 require "uri"
 
 module PgstyInfra
@@ -138,6 +139,18 @@ module PgstyInfra
           version_proc:     method(:semver_version),
           asset_proc:       lambda do |tag, platform|
             "pig-#{tag}.#{platform.os}-#{platform.arch}.tar.gz"
+          end,
+        ),
+        FormulaConfig.new(
+          name:             "pgext",
+          repo:             "pgsty/pgext",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          asset_proc:       lambda do |tag, platform|
+            "pgext-#{tag}.#{platform.os}-#{platform.arch}.tar.gz"
           end,
         ),
         FormulaConfig.new(
@@ -490,12 +503,20 @@ module PgstyInfra
       releases = get_json(uri)
       raise Error, "GitHub returned a non-array release list for #{config.repo}" unless releases.is_a?(Array)
 
-      release = releases.find do |candidate|
+      eligible = releases.select do |candidate|
         next false if candidate["draft"]
         next false if candidate["prerelease"] && !config.allow_prerelease
 
-        tag = candidate["tag_name"].to_s
-        next false unless config.tag_pattern.match?(tag)
+        config.tag_pattern.match?(candidate["tag_name"].to_s)
+      end
+
+      # Maintenance branches can publish after a newer minor/major release.
+      # GitHub's publication order must not downgrade an installed formula.
+      ordered = eligible.sort do |left, right|
+        release_version(config, right) <=> release_version(config, left)
+      end
+      release = ordered.find do |candidate|
+        tag = candidate.fetch("tag_name")
 
         assets = candidate["assets"]
         if assets.is_a?(Array) && assets.empty?
@@ -527,6 +548,16 @@ module PgstyInfra
     end
 
     private
+
+    def release_version(config, release)
+      tag = release.fetch("tag_name")
+      version = if Catalog::TIMESTAMP_TAG.match?(tag)
+        tag.scan(/\d/).join
+      else
+        config.version_for(tag).split("+", 2).first
+      end
+      Gem::Version.new(version)
+    end
 
     def authenticated_gh_token
       prefix_gh = File.join(ENV.fetch("HOMEBREW_PREFIX", ""), "bin", "gh")

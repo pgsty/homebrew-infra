@@ -20,9 +20,9 @@ update if the selected Release is missing any of the four platform assets.
 A source archive that could theoretically be cross-compiled is not equivalent
 to a published native binary.
 
-On 2026-10-30, `pgbackrest-exporter` remains at v0.24.0: upstream v0.25.0 has no
-release attachments. The updater reports the skipped Release and will pick it
-up once the complete native binary matrix is available.
+The updater initially skipped `pgbackrest-exporter` v0.25.0 because the
+release had no attachments. The tap now includes v0.25.0 with all four
+native archives.
 
 A universal macOS archive may serve both Darwin architectures. TigerBeetle's
 archive was checked for native arm64 and x86_64 executables; both formula
@@ -41,6 +41,11 @@ The initial intake adds 20 projects:
 The 2026-10-27 intake adds `kes`, `pgbot`, `pggo`, `pgterm`, and `tigerbeetle`.
 `pgterm` depends on `pgbot` for diagnostics. Silo, Silo Console, and the
 `pgsty/mc` client (`mcli`) were already present and are refreshed in this batch.
+
+The 2026-12-03 release adds `pgsty/pgext` v1.8.0 as `pgext`. It provides all four
+native archives and SHA-256 digests and has no equivalent Core formula. Its
+repository catalog preview runs without a database; extension builds require
+a supported Linux builder, while the local catalog server requires PostgreSQL.
 
 ## Already covered by Homebrew
 
