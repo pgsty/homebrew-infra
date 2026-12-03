@@ -11,26 +11,26 @@ class Agentsview < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.46.1/agentsview_0.46.1_darwin_arm64.tar.gz"
-      sha256 "83cd9872acf5bf59e77c149504431e317eed74537169a27f48d732db6f941415"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.49.1/agentsview_0.49.1_darwin_arm64.tar.gz"
+      sha256 "513c69e3b72d7826853f9132b932f993907a11d01399d46a27d63c5b8d6fcff0"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.46.1/agentsview_0.46.1_darwin_amd64.tar.gz"
-      sha256 "ed83679fc6ddcee02f1f66490ba0902fd8710dbf2bd5bb45172737dacbd340ea"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.49.1/agentsview_0.49.1_darwin_amd64.tar.gz"
+      sha256 "c9f04d1c5537918639dda8d6fb25337dcffceb9bfadc638ee172474e650dd5c2"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.46.1/agentsview_0.46.1_linux_arm64.tar.gz"
-      sha256 "b170c7a70fab2c5d6297515b0f972aa3b43e1f3a677e7cc6b450d64ca730fb02"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.49.1/agentsview_0.49.1_linux_arm64.tar.gz"
+      sha256 "7ab6b377057bee5566c441e6cc0962825cd8bca59b17aef1a5b1830fb2fc2ebd"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.46.1/agentsview_0.46.1_linux_amd64.tar.gz"
-      sha256 "e7822006d7bafa3aef9a5e4f7d7caffca56051bb039b848222a73633ed4c6c9b"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.49.1/agentsview_0.49.1_linux_amd64.tar.gz"
+      sha256 "600e55c450292969b0e6e6cf8b45adcbda6621eae19b46229ceb8f96184b1b29"
     end
   end
 

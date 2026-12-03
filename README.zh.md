@@ -15,7 +15,7 @@ Intel macOS、arm64 Linux 与 x86_64 Linux 的上游原生制成品和 SHA-256�
 brew tap pgsty/infra
 
 brew install pgsty/infra/silo pgsty/infra/silo-console pgsty/infra/kes pgsty/infra/mcli
-brew install pgsty/infra/pig
+brew install pgsty/infra/pig pgsty/infra/pgext
 brew install pgsty/infra/alertmanager
 brew install pgsty/infra/pgschema
 ```
@@ -38,11 +38,15 @@ macOS 26（Tahoe）或更新版本。
 | `kes` | `kes` | Silo 密钥加密服务 | [`pgsty/kes`](https://github.com/pgsty/kes/releases) |
 | `mcli` | `mcli` | Silo/S3 命令行客户端 | [`pgsty/mc`](https://github.com/pgsty/mc/releases) |
 | `pig` | `pig` | PostgreSQL 扩展包管理与运维 CLI | [`pgsty/pig`](https://github.com/pgsty/pig/releases) |
+| `pgext` | `pgext` | PostgreSQL 扩展构建与目录管理 CLI | [`pgsty/pgext`](https://github.com/pgsty/pgext/releases) |
 | `barn` | `barn` | Pigsty 开发虚拟机的原生 QEMU 运行时；使用 `barn up` 启动、`barn ssh` 连接 | [`pgsty/barn`](https://github.com/pgsty/barn/releases) |
 | `sow` | `sow` | 本地 RPM/DEB 软件仓库管理器 | [`pgsty/sow`](https://github.com/pgsty/sow/releases) |
 | `pg-exporter` | `pg_exporter` | PostgreSQL/PgBouncer Prometheus 监控导出器 | [`pgsty/pg_exporter`](https://github.com/pgsty/pg_exporter/releases) |
 
 `pgsty/mc` 客户端的配方名和安装后的命令名均为 `mcli`。
+
+`pgext` 可在 macOS 上预览 Linux 软件仓库配置。扩展包构建需要受支持的 Linux
+构建环境；本地目录服务需要通过 `PGURL` 配置 PostgreSQL 数据库。
 
 安装 Barn 预编译发行版：
 
@@ -50,13 +54,13 @@ macOS 26（Tahoe）或更新版本。
 brew install pgsty/infra/barn
 ```
 
-Homebrew 安装 Barn CLI、配套 hosts helper 与 QEMU，不需要 Go。Barn 1.0.0
+Homebrew 安装 Barn CLI、配套 hosts helper 与 QEMU，不需要 Go。Barn 稳定版
 在 Apple Silicon 上附带已签名、公证的原生 `Barn.app`，安装到版本私有的
 `libexec` 目录，`barn mac` 自动发现匹配的 runner。macOS 客户机要求
 Apple Silicon 与 macOS 27 或更新版本；Linux 客户机使用 QEMU。
 
-Barn 1.0.0 是首个稳定版。自动更新器只选择稳定发行版，并同时刷新四个平台的
-资产和校验值；Draft 与 prerelease 均不纳入自动更新。
+自动更新器只选择 Barn 稳定发行版，并同时刷新四个平台的资产和校验值；
+Draft 与 prerelease 均不纳入自动更新。
 
 ## 额外基础设施软件
 

@@ -16,7 +16,7 @@ can be added with its short name:
 brew tap pgsty/infra
 
 brew install pgsty/infra/silo pgsty/infra/silo-console pgsty/infra/kes pgsty/infra/mcli
-brew install pgsty/infra/pig
+brew install pgsty/infra/pig pgsty/infra/pgext
 brew install pgsty/infra/alertmanager
 brew install pgsty/infra/pgschema
 ```
@@ -41,12 +41,17 @@ canonical tap name.
 | `kes` | `kes` | Key encryption service for Silo | [`pgsty/kes`](https://github.com/pgsty/kes/releases) |
 | `mcli` | `mcli` | Silo/S3 command-line client | [`pgsty/mc`](https://github.com/pgsty/mc/releases) |
 | `pig` | `pig` | PostgreSQL extension package manager and CLI | [`pgsty/pig`](https://github.com/pgsty/pig/releases) |
+| `pgext` | `pgext` | PostgreSQL extension builder and catalog CLI | [`pgsty/pgext`](https://github.com/pgsty/pgext/releases) |
 | `barn` | `barn` | Native QEMU runtime for Pigsty development VMs; start with `barn up`, connect with `barn ssh` | [`pgsty/barn`](https://github.com/pgsty/barn/releases) |
 | `sow` | `sow` | Local RPM/DEB repository manager | [`pgsty/sow`](https://github.com/pgsty/sow/releases) |
 | `pg-exporter` | `pg_exporter` | PostgreSQL/PgBouncer Prometheus exporter | [`pgsty/pg_exporter`](https://github.com/pgsty/pg_exporter/releases) |
 
 The `pgsty/mc` client is packaged as `mcli`; both the formula and installed
 command use that name.
+
+`pgext` can preview Linux package repositories on macOS. Extension package
+builds require a supported Linux builder, and the local catalog server requires
+PostgreSQL configured through `PGURL`.
 
 Install Barn's prebuilt release:
 
@@ -55,14 +60,13 @@ brew install pgsty/infra/barn
 ```
 
 Homebrew installs the Barn CLI, its matching hosts helper, and QEMU. Go is not
-required. Barn 1.0.0 includes the signed, notarized native `Barn.app` on Apple
-Silicon. Homebrew installs it into the formula's private `libexec` directory,
+required. Barn's stable releases include the signed, notarized native `Barn.app`
+on Apple Silicon. Homebrew installs it into the formula's private `libexec` directory,
 so `barn mac` discovers the matching runner automatically. macOS guests
 require Apple Silicon and macOS 27 or later; Linux guests use QEMU.
 
-Barn 1.0.0 is the first stable release. The scheduled updater selects stable
-releases and refreshes all four platform assets and checksums together. Drafts
-and prereleases are excluded.
+The scheduled updater follows Barn's stable releases and refreshes all four
+platform assets and checksums together. Drafts and prereleases are excluded.
 
 ## Additional infrastructure software
 

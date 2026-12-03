@@ -7,28 +7,30 @@ class Headscale < Formula
   license "BSD-3-Clause"
 
   on_macos do
+    depends_on macos: :ventura
+
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/juanfont/headscale/releases/download/v0.29.6/headscale_0.29.6_darwin_arm64", using: :nounzip
-      sha256 "d63767d67aec7521b7dd8602a7c28ce9d36d21de3a8025b37b71c81cbbe14109"
+      url "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_darwin_arm64", using: :nounzip
+      sha256 "7348ad39eabc943dad14b78d268bd43c2189aae34756ee60e5f09ce36b54c4d3"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/juanfont/headscale/releases/download/v0.29.6/headscale_0.29.6_darwin_amd64", using: :nounzip
-      sha256 "9ec1905cf13bc875ed9ba4e3e371edcb0440b267aa4667a2143fc85a544a81c4"
+      url "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_darwin_amd64", using: :nounzip
+      sha256 "0f169588fa533d5780d0bc13aca3b47c2a949c260e489db899679217bf793a47"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/juanfont/headscale/releases/download/v0.29.6/headscale_0.29.6_linux_arm64", using: :nounzip
-      sha256 "7b3c792ebe10e1a81a0c8d9674aee8eb540e7dbb7ccb80a98b71024da4c72a48"
+      url "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_linux_arm64", using: :nounzip
+      sha256 "0b02e6f23e0fc3cbe679f9fd3abf9933f6c579e1cb7fca94e2d921d15948b755"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/juanfont/headscale/releases/download/v0.29.6/headscale_0.29.6_linux_amd64", using: :nounzip
-      sha256 "7477c374949eea6fb7cf3cbff14dbef49e4d118d9a33557d6764a77ece617e53"
+      url "https://github.com/juanfont/headscale/releases/download/v0.29.8/headscale_0.29.8_linux_amd64", using: :nounzip
+      sha256 "4f55dc066924bdc234a4b300c7330df4fbd89d42ba180176b6335d4a3c19759b"
     end
   end
 

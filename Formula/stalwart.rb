@@ -9,26 +9,26 @@ class Stalwart < Formula
   on_macos do
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.0.1/stalwart-aarch64-apple-darwin.tar.gz"
-      sha256 "338cfe81fd83c6724d364609a32b2229ed0cc09c6b1330c278ff1d7964d1f82f"
+      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.2.2/stalwart-aarch64-apple-darwin.tar.gz"
+      sha256 "322936b9bf923253f6fecd8e2d071aa4d6a268a5e809a92dd9d9d973c73473f3"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.0.1/stalwart-x86_64-apple-darwin.tar.gz"
-      sha256 "1be63aac81470217b48fda51f0c85ba0409a113bd8c41514189f4a2d2962da84"
+      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.2.2/stalwart-x86_64-apple-darwin.tar.gz"
+      sha256 "60378d7a5cf7afbea7e60f0aca866c114e6e6be35d2a6f02bf9511d9eaf7201a"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.0.1/stalwart-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "36612d5c4e7c11b23a87b205c9341be08eb49c71515d4720854e1864b7e4c5b5"
+      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.2.2/stalwart-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "df635aece4c10c45a9b62a7d0b2fdcd7e4ab258191db2681d723634ee97ef37f"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.0.1/stalwart-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "aabae69bcdeff31e305d60f3ecb059fdb203116c0077d81560bf6d6f0f757d75"
+      url "https://github.com/stalwartlabs/stalwart/releases/download/v1.2.2/stalwart-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2c1afc7aaf809ec940e7f6edfa17d2193ad6893efd91a76e3d5d923b366583d2"
     end
   end
 
