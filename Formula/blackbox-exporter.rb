@@ -9,26 +9,26 @@ class BlackboxExporter < Formula
   on_macos do
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.29.1/blackbox_exporter-0.29.1.darwin-arm64.tar.gz"
-      sha256 "c47f7e5cd01fe105daab389a743b11b059bf5624ffeefa77b722586bbb0f30ab"
+      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.30.0/blackbox_exporter-0.30.0.darwin-arm64.tar.gz"
+      sha256 "cd41337117970f7a914e6298ca8602f7723ef4beaf4ddd5859023f34eeae4897"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.29.1/blackbox_exporter-0.29.1.darwin-amd64.tar.gz"
-      sha256 "bcee83ca8d5fdf6d9d80eac9cc6bc959304fdc30f60e1c7415ca25f84e7650b5"
+      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.30.0/blackbox_exporter-0.30.0.darwin-amd64.tar.gz"
+      sha256 "6d94e10c1351f51d488df6e8f3b313ba6d3c130ebb4e9c2ba249ddffe5de1463"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.29.1/blackbox_exporter-0.29.1.linux-arm64.tar.gz"
-      sha256 "c597b0d442c02c0f2c8f691cbc7784216c786fada28f300c7b914e1f94523834"
+      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.30.0/blackbox_exporter-0.30.0.linux-arm64.tar.gz"
+      sha256 "ce1ded666c258996aa6370aa30425206d1bac49ee8da9d3b93f80f21a60b2311"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.29.1/blackbox_exporter-0.29.1.linux-amd64.tar.gz"
-      sha256 "b82b81839e6317e84fdd367f46d7ddd3b773fa09cbe2e3d5633a59171d741e76"
+      url "https://github.com/prometheus/blackbox_exporter/releases/download/v0.30.0/blackbox_exporter-0.30.0.linux-amd64.tar.gz"
+      sha256 "91a606bba48670aa51ec451180758c9ceaf64beacfc4fc7b717b74a25338845c"
     end
   end
 
