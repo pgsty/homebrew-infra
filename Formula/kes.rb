@@ -4,7 +4,7 @@
 class Kes < Formula
   desc "Key encryption service for Silo and S3-compatible storage"
   homepage "https://github.com/pgsty/kes"
-  version "2026-10-26T00-00-00Z"
+  version "2026-12-07T07-00-00Z"
   license "AGPL-3.0-only"
 
   livecheck do
@@ -18,26 +18,26 @@ class Kes < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-10-26T00-00-00Z/kes_20261026000000.0.0_darwin_arm64.tar.gz"
-      sha256 "99aa7070e48ff8e4f1d126143e07e2bc0f234c3cefa00f1cc20ed2b51e2a0838"
+      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-12-07T07-00-00Z/kes_20261207070000.0.0_darwin_arm64.tar.gz"
+      sha256 "4927ab4a32b797f818f1e24c8047b313dcf0be4e840cb2ae9064b7bcb425a4d2"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-10-26T00-00-00Z/kes_20261026000000.0.0_darwin_amd64.tar.gz"
-      sha256 "20c989526980669f01d2197e941f27bc88772e27c9c392b8bd7e49adb7d4756d"
+      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-12-07T07-00-00Z/kes_20261207070000.0.0_darwin_amd64.tar.gz"
+      sha256 "c88c8e2a516d537df639df72e0d3dd4db9c21e48ecbf64217c06e18dc04dcd29"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-10-26T00-00-00Z/kes_20261026000000.0.0_linux_arm64.tar.gz"
-      sha256 "5d93d9f6df2084174bb7369e5cdb1097038abdee00eeb05ce5e932312b44f909"
+      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-12-07T07-00-00Z/kes_20261207070000.0.0_linux_arm64.tar.gz"
+      sha256 "9e3f38644bbcb6d81dbdbd52f53180e578887e77bb701db125d64e1971a8e06e"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-10-26T00-00-00Z/kes_20261026000000.0.0_linux_amd64.tar.gz"
-      sha256 "9f73448e2f2b4515fc27f0c76adac37db2eee2f8e04d20babbc86380da2e8e99"
+      url "https://github.com/pgsty/kes/releases/download/RELEASE.2026-12-07T07-00-00Z/kes_20261207070000.0.0_linux_amd64.tar.gz"
+      sha256 "c7a939cccdda81d6618f950da62a843d54b4a5dec6248fe8a27c7bd273b77806"
     end
   end
 
