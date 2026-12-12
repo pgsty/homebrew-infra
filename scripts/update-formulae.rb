@@ -31,8 +31,13 @@ module PgstyInfra
     :explicit_version,
     :version_proc,
     :asset_proc,
+    :platforms,
     keyword_init: true,
   ) do
+    def supported_platforms
+      platforms || PLATFORMS
+    end
+
     def version_for(tag)
       version_proc.call(tag)
     end
@@ -49,9 +54,22 @@ module PgstyInfra
     Platform.new(key: "linux_amd64", os: "linux", arch: "amd64"),
   ].freeze
 
+  def self.host_platform(host = RUBY_PLATFORM)
+    os = host[/darwin|linux/]
+    arch = case host
+    when /arm64|aarch64/ then "arm64"
+    when /x86_64|amd64/ then "amd64"
+    end
+    PLATFORMS.find { |platform| platform.os == os && platform.arch == arch } ||
+      raise(Error, "unsupported platform: #{host}")
+  end
+
   # Describes every release and asset-name contract managed by the tap.
   module Catalog
     module_function
+
+    LINUX = PLATFORMS.reject(&:darwin?).freeze
+    LINUX_AND_APPLE_SILICON = PLATFORMS.reject { |platform| platform.darwin? && platform.amd64? }.freeze
 
     TIMESTAMP_TAG = /\ARELEASE\.\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}Z\z/
     SEMVER_TAG = /\Av\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?\z/
@@ -403,6 +421,21 @@ module PgstyInfra
           end,
         ),
         FormulaConfig.new(
+          name:             "rustfs",
+          repo:             "rustfs/rustfs",
+          tag_pattern:      PLAIN_SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:plain_version),
+          platforms:        LINUX_AND_APPLE_SILICON,
+          asset_proc:       lambda do |tag, platform|
+            arch = platform.amd64? ? "x86_64" : "aarch64"
+            target = platform.darwin? ? "macos-aarch64" : "linux-#{arch}-musl"
+            "rustfs-#{target}-v#{tag}.zip"
+          end,
+        ),
+        FormulaConfig.new(
           name:             "sabiql",
           repo:             "riii111/sabiql",
           tag_pattern:      SEMVER_TAG,
@@ -462,6 +495,21 @@ module PgstyInfra
           end,
         ),
         FormulaConfig.new(
+          name:             "vector",
+          repo:             "vectordotdev/vector",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          platforms:        LINUX_AND_APPLE_SILICON,
+          asset_proc:       lambda do |tag, platform|
+            arch = platform.amd64? ? "x86_64" : "aarch64"
+            target = platform.darwin? ? "arm64-apple-darwin" : "#{arch}-unknown-linux-musl"
+            "vector-#{semver_version(tag)}-#{target}.tar.gz"
+          end,
+        ),
+        FormulaConfig.new(
           name:             "victoria-traces",
           repo:             "VictoriaMetrics/VictoriaTraces",
           tag_pattern:      SEMVER_TAG,
@@ -471,6 +519,20 @@ module PgstyInfra
           version_proc:     method(:semver_version),
           asset_proc:       lambda do |tag, platform|
             "victoria-traces-#{platform.os}-#{platform.arch}-v#{semver_version(tag)}.tar.gz"
+          end,
+        ),
+        FormulaConfig.new(
+          name:             "vip-manager",
+          repo:             "cybertec-postgresql/vip-manager",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          platforms:        LINUX,
+          asset_proc:       lambda do |tag, platform|
+            arch = platform.amd64? ? "x86_64" : "arm64"
+            "vip-manager_#{semver_version(tag)}_Linux_#{arch}.tar.gz"
           end,
         ),
         FormulaConfig.new(
@@ -660,7 +722,7 @@ module PgstyInfra
       end
 
       assets = release.fetch("assets").group_by { |asset| asset.fetch("name") }
-      PLATFORMS.each do |platform|
+      config.supported_platforms.each do |platform|
         asset_name = config.asset_name(tag, platform)
         matches = assets.fetch(asset_name, [])
         if matches.length != 1
@@ -730,6 +792,14 @@ module PgstyInfra
         configs = configs.select { |config| @options[:formulae].include?(config.name) }
       end
 
+      if @options[:list_supported]
+        host = PgstyInfra.host_platform
+        configs.each do |config|
+          puts config.name if config.supported_platforms.include?(host)
+        end
+        return 0
+      end
+
       updater = FormulaUpdater.new(root: @root, client: GitHubClient.new)
       rendered = configs.map { |config| updater.render(config) }
       changed = rendered.reject { |path, content, _tag| File.read(path) == content }
@@ -756,6 +826,9 @@ module PgstyInfra
       parser = OptionParser.new do |opts|
         opts.banner = "Usage: #{File.basename($PROGRAM_NAME)} [options]"
         opts.on("--check", "Exit non-zero when a formula is not current") { @options[:check] = true }
+        opts.on("--list-supported", "List formulae for this host without network access") do
+          @options[:list_supported] = true
+        end
         opts.on("--formula NAME", "Update/check one formula (repeatable)") do |name|
           @options[:formulae] << name
         end

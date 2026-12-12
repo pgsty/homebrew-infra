@@ -1,14 +1,15 @@
 # Infra package admission
 
-This file records the 2026-10-27 assessment of the `pgsty/infra-pkg` catalog
-for Homebrew distribution. It is an intake boundary, not a permanent blacklist.
+This file records the assessment of the `pgsty/infra-pkg` catalog for Homebrew
+distribution, including the platform exceptions added on 2026-12-12.
 
 ## Admission contract
 
 A new Formula is admitted when all of these are true:
 
 1. Upstream publishes a stable, immutable release.
-2. The same release has native Darwin and Linux binaries for arm64 and amd64.
+2. The same release has native Darwin and Linux binaries for arm64 and amd64
+   by default. The three exceptions below declare a smaller set of platforms.
 3. Every selected asset can be pinned by SHA-256.
 4. Homebrew Core does not already package the same project under the same or an
    equivalent name.
@@ -16,7 +17,7 @@ A new Formula is admitted when all of these are true:
    privileged host, or proprietary runtime dependency.
 
 The updater skips Releases with no binary assets, then fails the whole Formula
-update if the selected Release is missing any of the four platform assets.
+update if the selected Release is missing any declared platform asset.
 A source archive that could theoretically be cross-compiled is not equivalent
 to a published native binary.
 
@@ -27,6 +28,22 @@ native archives.
 A universal macOS archive may serve both Darwin architectures. TigerBeetle's
 archive was checked for native arm64 and x86_64 executables; both formula
 branches pin the same URL and SHA-256. Linux still requires separate assets.
+
+## Platform exceptions
+
+The 2026-12-12 intake adds three formulae from upstream binary releases.
+Their declared platforms determine which assets the updater requires and
+which installation tests run on each CI host.
+
+| Formula | macOS | Linux | Upstream assets |
+|:--|:--|:--|:--|
+| [rustfs](https://github.com/rustfs/rustfs/releases) | Apple Silicon | arm64, x86_64 | Versioned ZIP archives, musl on Linux |
+| [vector](https://github.com/vectordotdev/vector/releases) | Apple Silicon | arm64, x86_64 | Tarballs, musl on Linux |
+| [vip-manager](https://github.com/cybertec-postgresql/vip-manager/releases) | Unsupported | arm64, x86_64 | Linux tarballs |
+
+Homebrew enforces the architecture and OS requirements at install time.
+The vip-manager test only reads version and help output. Managing a local
+virtual IP requires network administration privileges.
 
 ## Added from infra-pkg
 
@@ -72,7 +89,7 @@ name is therefore part of its installation contract.
 
 ## Deferred
 
-- `rustfs`, `npgsqlrest`, `pg-hardstorage`, and `vector`: current release assets
+- `npgsqlrest` and `pg-hardstorage`: current release assets
   provide Darwin arm64 but not Darwin amd64.
 - `timescaledb-event-streamer` and `timescaledb-tools`: current release assets
   provide Darwin amd64 but not Darwin arm64. The tools archive was inspected;

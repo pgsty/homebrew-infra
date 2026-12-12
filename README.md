@@ -2,9 +2,9 @@
 
 [中文说明](README.zh.md) · [PGSTY](https://pgsty.com)
 
-Homebrew formulae for PGSTY and infrastructure software. Release formulae pin
-native upstream binaries and SHA-256 checksums for Apple Silicon and Intel
-macOS, plus arm64 and x86_64 Linux.
+Homebrew formulae for PGSTY and infrastructure software. Each formula pins
+native upstream binaries and SHA-256 checksums. Most support Apple Silicon and
+Intel macOS, plus arm64 and x86_64 Linux. Platform limits are listed below.
 
 ## Install
 
@@ -71,8 +71,8 @@ platform assets and checksums together. Drafts and prereleases are excluded.
 ## Additional infrastructure software
 
 These projects come from the [`pgsty/infra-pkg`](https://github.com/pgsty/infra-pkg)
-catalog, publish native binaries for all four supported OS/CPU pairs, and are
-not already covered by Homebrew Core for the same project.
+catalog. All support arm64 and x86_64 Linux. On macOS, `rustfs` and `vector`
+require Apple Silicon. `vip-manager` is Linux-only.
 
 | Formula | Installed command(s) | Purpose |
 |:--|:--|:--|
@@ -94,11 +94,14 @@ not already covered by Homebrew Core for the same project.
 | `pgterm` | `pgterm` | PostgreSQL terminal workspace; includes the `pgbot` dependency |
 | `pushgateway` | `pushgateway` | Prometheus gateway for short-lived jobs |
 | `redis-exporter` | `redis_exporter` | Redis Prometheus metrics exporter |
+| `rustfs` | `rustfs` | Distributed S3-compatible object storage |
 | `sabiql` | `sabiql` | Terminal PostgreSQL client |
 | `sql-studio` | `sql-studio` | Multi-database terminal SQL explorer |
 | `stalwart` | `stalwart` | Mail and collaboration server |
 | `tigerbeetle` | `tigerbeetle` | Financial transactions database |
+| `vector` | `vector` | Collect, transform, and route logs, metrics, and traces |
 | `victoria-traces` | `victoria-traces` | OpenTelemetry tracing backend |
+| `vip-manager` | `vip-manager` | Manage a virtual IP based on leader state in etcd, Consul, or Patroni |
 | `zfs-exporter` | `zfs_exporter` | ZFS Prometheus metrics exporter |
 
 See [CANDIDATES.md](CANDIDATES.md) for the admission rules, equivalent Core
@@ -130,12 +133,11 @@ Set production credentials before starting Silo. Run
 - The release updater ignores drafts and prereleases for every formula.
 - A source-only GitHub Release with no binary assets is skipped with a warning;
   a partially populated binary Release still blocks that Formula update.
-- A scheduled updater changes all four platform URLs and hashes atomically and
+- A scheduled updater changes all supported platform URLs and hashes atomically and
   opens a reviewable pull request only when versions change.
 - Homebrew CI explicitly runs `style`, cross-platform `readall`, and `audit`
   against `pgsty/infra` on every push. Pull requests and automated update
-  branches also install and test every formula on Apple Silicon and Intel
-  macOS, plus Linux.
+  branches also install and test each formula on the runners it supports.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the maintenance workflow and
 [SECURITY.md](SECURITY.md) for reporting integrity or security issues.

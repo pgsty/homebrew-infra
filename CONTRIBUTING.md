@@ -16,7 +16,7 @@ git diff -- Formula
 The updater selects the highest eligible release version with binary assets,
 excluding drafts and prereleases. It compares versions rather than publication
 dates, so a later maintenance-branch release cannot displace a newer version.
-It requires all four supported OS/CPU assets, reads their GitHub-computed
+It requires every OS/CPU asset declared for each formula, reads the GitHub-computed
 SHA-256 digests, and only then rewrites Formula files. An empty, source-only
 Release is skipped with a warning; a non-empty Release that is missing a
 required platform asset still fails the update, so the tap never invents a
@@ -37,8 +37,10 @@ Homebrew's URL-based version detection. Verify with
 
 ## Add a release formula
 
-1. Publish tagged binaries for Darwin/Linux on arm64/amd64 in the upstream
-   repository. Do not point a Formula at a mutable branch artifact.
+1. Use tagged upstream binaries for Darwin/Linux on arm64/amd64 by default.
+   For a platform exception, set `platforms` in the catalog, match the Homebrew
+   requirements, and document the exception in `CANDIDATES.md`.
+   Do not point a Formula at a mutable branch artifact.
 2. Add a Formula with one `# update: <platform>` marker immediately before each
    URL/SHA pair.
 3. Add its release and asset-name contract to `PgstyInfra::Catalog` in
@@ -52,8 +54,9 @@ SHA-256. Verify that both CPU architectures are present and retain separate
 Linux mappings; the updater must still reject a release missing either one.
 
 Use the `Homebrew CI` workflow's `smoke` dispatch to install and test the
-complete Formula set on GitHub-hosted Apple Silicon and Intel macOS runners,
-plus Linux.
+supported formulae on GitHub-hosted Apple Silicon and Intel macOS runners,
+plus Linux. Run `brew ruby -- scripts/update-formulae.rb --list-supported`
+to preview the selection on the current host. Metadata checks cover the whole tap.
 
 Homebrew CI validates the pinned formulae and their installation behavior.
 Release freshness is checked by the scheduled updater and `scripts/check.sh`,

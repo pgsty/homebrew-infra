@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       smoke:
-        description: Install and test every formula on macOS and Linux
+        description: Install and test each formula on its supported platforms
         required: true
         type: boolean
         default: true
@@ -83,22 +83,20 @@ jobs:
           brew readall --aliases --os=all --arch=all "$TAP_NAME"
           brew audit --except=installed --tap="$TAP_NAME"
 
-      - name: Install and test every formula
+      - name: Install and test all formulae supported on this runner
         if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.smoke)
         working-directory: ${{ steps.tap.outputs.path }}
         env:
           HOMEBREW_NO_AUTO_UPDATE: 1
           TAP_NAME: ${{ steps.tap.outputs.name }}
         run: |
-          formulae=()
-          for formula_path in Formula/*.rb; do
-            formulae+=("$(basename "$formula_path" .rb)")
-          done
+          supported=$(brew ruby -- scripts/update-formulae.rb --list-supported)
+          test -n "$supported"
           qualified=()
-          for formula in "${formulae[@]}"; do
+          while IFS= read -r formula; do
             qualified+=("$TAP_NAME/$formula")
-          done
+          done <<< "$supported"
           brew install "${qualified[@]}"
-          for formula in "${formulae[@]}"; do
-            brew test "$TAP_NAME/$formula"
+          for formula in "${qualified[@]}"; do
+            brew test "$formula"
           done

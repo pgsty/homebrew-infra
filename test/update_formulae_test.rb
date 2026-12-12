@@ -28,8 +28,8 @@ class UpdateFormulaeTest
     expected = %w[
       agentsview alertmanager barn blackbox-exporter headscale kafka-exporter kes loki-canary mcli mongodb-exporter
       mtail mysqld-exporter nginx-exporter pg-exporter pg-timetable pgbackrest-exporter pgbot pgext pggo pgschema
-      pgterm pig pushgateway redis-exporter
-      sabiql silo silo-console sow sql-studio stalwart tigerbeetle victoria-traces zfs-exporter
+      pgterm pig pushgateway redis-exporter rustfs
+      sabiql silo silo-console sow sql-studio stalwart tigerbeetle vector victoria-traces vip-manager zfs-exporter
     ]
     assert_equal expected.sort, configs.keys.sort
   end
@@ -268,14 +268,76 @@ class UpdateFormulaeTest
     end
   end
 
-  def test_each_formula_has_one_marker_per_platform
+  def test_each_formula_has_exactly_its_declared_platforms
     root = File.expand_path("..", __dir__)
+    exceptions = {
+      "rustfs"      => %w[darwin_arm64 linux_arm64 linux_amd64],
+      "vector"      => %w[darwin_arm64 linux_arm64 linux_amd64],
+      "vip-manager" => %w[linux_arm64 linux_amd64],
+    }
 
     configs.each_value do |config|
       source = File.read(File.join(root, "Formula", "#{config.name}.rb"))
-      PgstyInfra::PLATFORMS.each do |platform|
-        assert_equal 1, source.scan("# update: #{platform.key}").length,
-                     "#{config.name} must have exactly one #{platform.key} marker"
+      expected = exceptions.fetch(config.name, PgstyInfra::PLATFORMS.map(&:key))
+      assert_equal expected, config.supported_platforms.map(&:key)
+      assert_equal expected.sort, source.scan(/# update: (\S+)/).flatten.sort, "#{config.name} platform markers"
+    end
+  end
+
+  def test_ci_host_selection
+    {
+      "arm64-darwin20"   => %w[vip-manager],
+      "x86_64-darwin20"  => %w[rustfs vector vip-manager],
+      "aarch64-linux"    => [],
+      "x86_64-linux-gnu" => [],
+    }.each do |host, expected|
+      target = PgstyInfra.host_platform(host)
+      excluded = configs.values.reject { |config| config.supported_platforms.include?(target) }
+      assert_equal expected, excluded.map(&:name).sort
+    end
+  end
+
+  def test_limited_platform_releases_require_every_supported_asset
+    releases = {
+      "rustfs"      => ["9.8.7", %w[
+        rustfs-macos-aarch64-v9.8.7.zip
+        rustfs-linux-aarch64-musl-v9.8.7.zip
+        rustfs-linux-x86_64-musl-v9.8.7.zip
+      ]],
+      "vector"      => ["v9.8.7", %w[
+        vector-9.8.7-arm64-apple-darwin.tar.gz
+        vector-9.8.7-aarch64-unknown-linux-musl.tar.gz
+        vector-9.8.7-x86_64-unknown-linux-musl.tar.gz
+      ]],
+      "vip-manager" => ["v9.8.7", %w[
+        vip-manager_9.8.7_Linux_arm64.tar.gz
+        vip-manager_9.8.7_Linux_x86_64.tar.gz
+      ]],
+    }
+    client = PgstyInfra::GitHubClient.new(token: "test")
+    updater = PgstyInfra::FormulaUpdater.new(root: File.expand_path("..", __dir__), client:)
+    releases.each do |name, (tag, names)|
+      config = configs.fetch(name)
+      assert_equal names, config.supported_platforms.map { |platform| config.asset_name(tag, platform) }
+      assets = names.map do |filename|
+        {
+          "name"                 => filename,
+          "browser_download_url" => "https://github.com/#{config.repo}/releases/download/#{tag}/#{filename}",
+          "digest"               => "sha256:#{"a" * 64}",
+        }
+      end
+      release = { "tag_name" => tag, "assets" => assets }
+      client.define_singleton_method(:latest_release) { |_config| release }
+      _, content, = updater.render(config)
+      assets.each do |missing|
+        assert content.include?(missing.fetch("browser_download_url"))
+        release["assets"] = assets - [missing]
+        begin
+          updater.render(config)
+          raise "Expected missing #{missing.fetch("name")} to reject the update"
+        rescue PgstyInfra::Error => e
+          assert e.message.include?(missing.fetch("name"))
+        end
       end
     end
   end

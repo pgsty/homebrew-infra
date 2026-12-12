@@ -2,8 +2,8 @@
 
 [English](README.md) · [PGSTY](https://pgsty.com)
 
-这是 PGSTY 与基础设施软件的 Homebrew 仓库。版本配方分别固定 Apple Silicon、
-Intel macOS、arm64 Linux 与 x86_64 Linux 的上游原生制成品和 SHA-256。
+这是 PGSTY 与基础设施软件的 Homebrew 仓库。各配方固定上游原生二进制包和 SHA-256。
+多数配方支持 Apple Silicon、Intel macOS、arm64 Linux 与 x86_64 Linux。平台限制见下文。
 
 ## 安装
 
@@ -64,9 +64,9 @@ Draft 与 prerelease 均不纳入自动更新。
 
 ## 额外基础设施软件
 
-以下项目来自 [`pgsty/infra-pkg`](https://github.com/pgsty/infra-pkg) 清单，均在
-同一稳定 Release 中提供四种受支持的 OS/CPU 原生制成品，并且没有被 Homebrew
-Core 以同一项目覆盖。
+以下项目来自 [`pgsty/infra-pkg`](https://github.com/pgsty/infra-pkg) 清单，均支持
+arm64 和 x86_64 Linux。`rustfs` 和 `vector` 在 macOS 上仅支持 Apple Silicon。
+`vip-manager` 仅支持 Linux。
 
 | Formula | 安装命令 | 用途 |
 |:--|:--|:--|
@@ -88,11 +88,14 @@ Core 以同一项目覆盖。
 | `pgterm` | `pgterm` | PostgreSQL 终端工作台；自动安装 `pgbot` 依赖 |
 | `pushgateway` | `pushgateway` | 短生命周期任务的 Prometheus 网关 |
 | `redis-exporter` | `redis_exporter` | Redis Prometheus 指标导出器 |
+| `rustfs` | `rustfs` | 兼容 S3 的分布式对象存储服务 |
 | `sabiql` | `sabiql` | PostgreSQL 终端客户端 |
 | `sql-studio` | `sql-studio` | 多数据库终端 SQL 浏览器 |
 | `stalwart` | `stalwart` | 邮件与协作服务器 |
 | `tigerbeetle` | `tigerbeetle` | 金融交易数据库 |
+| `vector` | `vector` | 采集、转换和转发日志、指标与链路追踪数据 |
 | `victoria-traces` | `victoria-traces` | OpenTelemetry 链路追踪后端 |
+| `vip-manager` | `vip-manager` | 根据 etcd、Consul 或 Patroni 中的主节点状态管理虚拟 IP |
 | `zfs-exporter` | `zfs_exporter` | ZFS Prometheus 指标导出器 |
 
 准入标准、Homebrew Core 等价名称以及因 macOS 架构不完整或额外内核/运行时依赖
@@ -119,14 +122,13 @@ brew services stop pgsty/infra/silo
 
 ## 发布完整性与自动更新
 
-- 版本配方分别固定四种 OS/CPU 组合的 Release 资产与 SHA-256。
+- 每个配方固定其支持的所有 OS/CPU 组合的 Release 资产与 SHA-256。
 - 发布自动更新器对所有配方均忽略 Draft 与 prerelease。
 - 没有任何二进制附件的源码型 GitHub Release 会发出警告并跳过；有部分二进制
-  但缺少某个平台的 Release 仍会阻止该配方更新，不会伪造下载地址。
-- 定时任务以原子方式同时更新四个平台的 URL 与摘要，仅在版本变化时创建 PR。
+  但缺少配方声明支持的平台时，更新器会报错并停止更新。
+- 定时任务以原子方式同时更新所有受支持平台的 URL 与摘要，仅在版本变化时创建 PR。
 - Homebrew CI 在每次推送时对 `pgsty/infra` 显式执行 `style`、跨平台
-  `readall` 与 `audit`；PR 和自动更新分支还会执行覆盖全部 Formula 的
-  Apple Silicon macOS、Intel macOS 与 Linux 安装测试。
+  `readall` 与 `audit`。PR 和自动更新分支还会在各平台上安装、测试该平台支持的所有配方。
 
 维护流程见 [CONTRIBUTING.md](CONTRIBUTING.md)，供应链或安全问题见
 [SECURITY.md](SECURITY.md)。
