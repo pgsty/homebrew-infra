@@ -80,8 +80,11 @@ jobs:
           brew ruby -- test/update_formulae_test.rb
           # The scheduled updater checks release freshness. A new upstream
           # release must not invalidate an otherwise unchanged commit or PR.
-          brew readall --aliases --os=macos --arch=arm "$TAP_NAME"
-          brew readall --aliases --os=linux --arch=all "$TAP_NAME"
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            brew readall --aliases --no-simulate "$TAP_NAME"
+          else
+            brew readall --aliases --os=linux --arch=all "$TAP_NAME"
+          fi
           brew audit --except=installed --tap="$TAP_NAME"
 
       - name: Install and test all formulae supported on this runner
