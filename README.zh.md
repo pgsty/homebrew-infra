@@ -59,7 +59,8 @@ Homebrew 安装 Barn CLI、配套 hosts helper 与 QEMU，不需要 Go。Barn �
 `libexec` 目录，`barn mac` 自动发现匹配的 runner。macOS 客户机要求
 Apple Silicon 与 macOS 27 或更新版本；Linux 客户机使用 QEMU。
 
-Barn 支持 Apple Silicon Mac，以及 arm64 和 x86_64 两种架构的 Linux 主机。自动更新器只选择稳定版，同时刷新这三份下载地址和校验值。
+自动更新器只选择 Barn 稳定发行版，并同时刷新四个平台的资产和校验值；
+Draft 与 prerelease 均不纳入自动更新。
 
 ## 额外基础设施软件
 

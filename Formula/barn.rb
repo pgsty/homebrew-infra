@@ -6,15 +6,21 @@
 class Barn < Formula
   desc "Go/QEMU runtime for Pigsty development VMs"
   homepage "https://barn.pgsty.com"
-  # update: darwin_arm64
-  url "https://github.com/pgsty/barn/releases/download/v1.7.0/barn_1.7.0_darwin_arm64.tar.gz"
-  sha256 "86c4762679b0fa8356620f354f8d8fbd104e0a4a00db80f4fcf690a8a541c0df"
   license "Apache-2.0"
 
   depends_on "qemu"
 
   on_macos do
-    depends_on arch: :arm64
+    on_arm do
+      # update: darwin_arm64
+      url "https://github.com/pgsty/barn/releases/download/v1.7.0/barn_1.7.0_darwin_arm64.tar.gz"
+      sha256 "86c4762679b0fa8356620f354f8d8fbd104e0a4a00db80f4fcf690a8a541c0df"
+    end
+    on_intel do
+      # update: darwin_amd64
+      url "https://github.com/pgsty/barn/releases/download/v1.7.0/barn_1.7.0_darwin_amd64.tar.gz"
+      sha256 "ddb1e08d395e1436e286b5cdd104914cfcaecc2ad6070a834d6dd4b7600cb0b3"
+    end
   end
 
   on_linux do

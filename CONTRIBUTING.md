@@ -30,9 +30,8 @@ brew ruby -- scripts/update-formulae.rb --formula pig
 ```
 
 Barn's prebuilt formula is part of `PgstyInfra::Catalog`. From 1.0.0 it follows
-the stable release channel and excludes drafts and prereleases. Only Apple
-Silicon, Linux arm64 and Linux amd64 assets are required. Intel Mac builds,
-checks and CI runs are outside the Barn release process. Plain versions such as `1.0.0` use
+the stable release channel and excludes drafts and prereleases, while still
+requiring all four platform assets. Plain versions such as `1.0.0` use
 Homebrew's URL-based version detection. Verify with
 `brew install pgsty/infra/barn` and `brew test pgsty/infra/barn`.
 
@@ -56,8 +55,10 @@ Linux mappings; the updater must still reject a release missing either one.
 
 Use the `Homebrew CI` workflow's `smoke` dispatch to install and test the
 supported formulae on GitHub-hosted Apple Silicon and Linux runners.
-Keep Intel macOS out of the runner matrix and simulated metadata checks. Run `brew ruby -- scripts/update-formulae.rb --list-supported`
-to preview the selection on the current host. Metadata checks cover the whole tap.
+Keep all four Barn downloads in the formula. Skip Intel Mac runners and
+simulated Intel Mac checks when publishing or testing the tap.
+Run `brew ruby -- scripts/update-formulae.rb --list-supported` to preview
+the selection on the current host.
 
 Homebrew CI validates the pinned formulae and their installation behavior.
 Release freshness is checked by the scheduled updater and `scripts/check.sh`,
