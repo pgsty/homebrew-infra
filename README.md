@@ -65,8 +65,8 @@ on Apple Silicon. Homebrew installs it into the formula's private `libexec` dire
 so `barn mac` discovers the matching runner automatically. macOS guests
 require Apple Silicon and macOS 27 or later; Linux guests use QEMU.
 
-The scheduled updater follows Barn's stable releases and refreshes all four
-platform assets and checksums together. Drafts and prereleases are excluded.
+Barn supports Apple Silicon on macOS and both arm64 and x86_64 on Linux.
+The updater refreshes these three downloads and checksums together for stable releases.
 
 ## Additional infrastructure software
 

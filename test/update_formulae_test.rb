@@ -183,7 +183,7 @@ class UpdateFormulaeTest
     config = configs.fetch("barn").dup
     config.allow_prerelease = true
     tag = "v0.9.2-next"
-    assets = PgstyInfra::PLATFORMS.map do |platform|
+    assets = config.supported_platforms.map do |platform|
       name = config.asset_name(tag, platform)
       {
         "name"                 => name,
@@ -271,6 +271,7 @@ class UpdateFormulaeTest
   def test_each_formula_has_exactly_its_declared_platforms
     root = File.expand_path("..", __dir__)
     exceptions = {
+      "barn"        => %w[darwin_arm64 linux_arm64 linux_amd64],
       "rustfs"      => %w[darwin_arm64 linux_arm64 linux_amd64],
       "vector"      => %w[darwin_arm64 linux_arm64 linux_amd64],
       "vip-manager" => %w[linux_arm64 linux_amd64],
@@ -287,7 +288,7 @@ class UpdateFormulaeTest
   def test_ci_host_selection
     {
       "arm64-darwin20"   => %w[vip-manager],
-      "x86_64-darwin20"  => %w[rustfs vector vip-manager],
+      "x86_64-darwin20"  => %w[barn rustfs vector vip-manager],
       "aarch64-linux"    => [],
       "x86_64-linux-gnu" => [],
     }.each do |host, expected|
@@ -299,6 +300,11 @@ class UpdateFormulaeTest
 
   def test_limited_platform_releases_require_every_supported_asset
     releases = {
+      "barn"        => ["v9.8.7", %w[
+        barn_9.8.7_darwin_arm64.tar.gz
+        barn_9.8.7_linux_arm64.tar.gz
+        barn_9.8.7_linux_amd64.tar.gz
+      ]],
       "rustfs"      => ["9.8.7", %w[
         rustfs-macos-aarch64-v9.8.7.zip
         rustfs-linux-aarch64-musl-v9.8.7.zip

@@ -214,6 +214,7 @@ module PgstyInfra
           nounzip:          false,
           explicit_version: false,
           version_proc:     method(:semver_version),
+          platforms:        LINUX_AND_APPLE_SILICON,
           asset_proc:       lambda do |tag, platform|
             "barn_#{semver_version(tag)}_#{platform.os}_#{platform.arch}.tar.gz"
           end,

@@ -23,7 +23,7 @@ jobs:
   test:
     strategy:
       matrix:
-        os: [macos-26, macos-26-intel]
+        os: [macos-26]
         include:
           - os: ubuntu-latest
             container:
@@ -80,7 +80,8 @@ jobs:
           brew ruby -- test/update_formulae_test.rb
           # The scheduled updater checks release freshness. A new upstream
           # release must not invalidate an otherwise unchanged commit or PR.
-          brew readall --aliases --os=all --arch=all "$TAP_NAME"
+          brew readall --aliases --os=macos --arch=arm "$TAP_NAME"
+          brew readall --aliases --os=linux --arch=all "$TAP_NAME"
           brew audit --except=installed --tap="$TAP_NAME"
 
       - name: Install and test all formulae supported on this runner
