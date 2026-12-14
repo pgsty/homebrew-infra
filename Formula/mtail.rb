@@ -11,26 +11,26 @@ class Mtail < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.0/mtail_3.5.0_darwin_arm64.tar.gz"
-      sha256 "cb4cc8eeea4ce2119a96d09a49ba87efa12f98e20479787c1c40ffaf2d76d4aa"
+      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.1/mtail_3.5.1_darwin_arm64.tar.gz"
+      sha256 "6c712a8b216ad1c3b2ef00f7052f310f87c9bcbd861b1a91781af993cf7e95f9"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.0/mtail_3.5.0_darwin_amd64.tar.gz"
-      sha256 "bf3629a195f658e6bfd9b3588d100519a0fb2a60a07fe29b356d160a8827b902"
+      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.1/mtail_3.5.1_darwin_amd64.tar.gz"
+      sha256 "c493e50afcb0d3aa7fa1c041a7582561b78de89169d557ce80908c1df75925d2"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.0/mtail_3.5.0_linux_arm64.tar.gz"
-      sha256 "80dab462995d28dbb2b068f229faab770b4b9c10b5a40a20e4b890ff7e64f566"
+      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.1/mtail_3.5.1_linux_arm64.tar.gz"
+      sha256 "780ae200007421200083de4dda19567d00a75a81df3ab812c9687d45238e7b00"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.0/mtail_3.5.0_linux_amd64.tar.gz"
-      sha256 "8177ac92873304231875aee71300f070c8f9b6486bd97f6e3b89f345365aeda1"
+      url "https://github.com/jaqx0r/mtail/releases/download/v3.5.1/mtail_3.5.1_linux_amd64.tar.gz"
+      sha256 "733cd50bcec4beba34d336d7f07032dc7b7346ee57ae2fd38f5a62d7e6e227e4"
     end
   end
 

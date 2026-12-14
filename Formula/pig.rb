@@ -16,26 +16,26 @@ class Pig < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/pig/releases/download/v1.13.0/pig-v1.13.0.darwin-arm64.tar.gz"
-      sha256 "db9fa75c408ab6f45df3b92543dd4952aa9434a6be9b309fa09663edcb58f007"
+      url "https://github.com/pgsty/pig/releases/download/v1.14.0/pig-v1.14.0.darwin-arm64.tar.gz"
+      sha256 "281f64f66faaf10b59483b72bfb712285d6b1331815a91f33e1a32539b7fbc16"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/pig/releases/download/v1.13.0/pig-v1.13.0.darwin-amd64.tar.gz"
-      sha256 "89282ccfc66410fda7ec6ce6ffd8e83f2c3a7be6eb32ffbaa41eae79e8e7ad19"
+      url "https://github.com/pgsty/pig/releases/download/v1.14.0/pig-v1.14.0.darwin-amd64.tar.gz"
+      sha256 "bbb898dc7572518ddeebac05fa8bd04370733b0503d24cbf30d6d46192eea232"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/pig/releases/download/v1.13.0/pig-v1.13.0.linux-arm64.tar.gz"
-      sha256 "fd668088d594b66fdb4295d1012d3e6ad68dd4ea0e94fe1b7eb906ba1cce0785"
+      url "https://github.com/pgsty/pig/releases/download/v1.14.0/pig-v1.14.0.linux-arm64.tar.gz"
+      sha256 "0f3f785963028ec0000eb440960c8fa60bbe179ab1bef7d708a0e104d4826b80"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/pig/releases/download/v1.13.0/pig-v1.13.0.linux-amd64.tar.gz"
-      sha256 "69a7cde919f7c648971f15d822d886cc87b4920bbdd771fc4bcfac748a732703"
+      url "https://github.com/pgsty/pig/releases/download/v1.14.0/pig-v1.14.0.linux-amd64.tar.gz"
+      sha256 "c3ea2b3a1451c8218e08690b56c6b50a499196bdaf1becb7ffa7ab44ca251db5"
     end
   end
 

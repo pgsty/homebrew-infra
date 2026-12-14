@@ -16,26 +16,26 @@ class Sow < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/sow/releases/download/v0.9.1/sow_0.9.1_darwin_arm64.tar.gz"
-      sha256 "7393f9e4fd952d34b7844d9984ad4f351eac8179710a270422b203b14ae5bdb0"
+      url "https://github.com/pgsty/sow/releases/download/v0.10.0/sow_0.10.0_darwin_arm64.tar.gz"
+      sha256 "18b5c720db068b6de01c25b6f94fd1ee68dc0e49d3f80a8400f99785e434146e"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/sow/releases/download/v0.9.1/sow_0.9.1_darwin_amd64.tar.gz"
-      sha256 "8184e89fdaf997f5fb43b3952c393999f08cad69e3d38aebdab1c3098827132e"
+      url "https://github.com/pgsty/sow/releases/download/v0.10.0/sow_0.10.0_darwin_amd64.tar.gz"
+      sha256 "5da42750dbcf169de2c2327c123de9e1e53e74dec9534ed1e2445080ccd7c485"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/sow/releases/download/v0.9.1/sow_0.9.1_linux_arm64.tar.gz"
-      sha256 "466f1642c5a674f713e7256fe2e43b4105c3f59657ab44e35b454c2e1b9b7f5e"
+      url "https://github.com/pgsty/sow/releases/download/v0.10.0/sow_0.10.0_linux_arm64.tar.gz"
+      sha256 "a947015478fcfb48aa42dda981328336533d9adef1575fe0b45af1c7abb504d7"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/sow/releases/download/v0.9.1/sow_0.9.1_linux_amd64.tar.gz"
-      sha256 "48f53104d8ed7ef9ba1ece708263ab2c9d6a7b6b01d1ab5f28d182fbc4d2cbc9"
+      url "https://github.com/pgsty/sow/releases/download/v0.10.0/sow_0.10.0_linux_amd64.tar.gz"
+      sha256 "b8082dcfef196dbcd797eb1d3e82949e55df4a193f61084999ce3408ede66b66"
     end
   end
 

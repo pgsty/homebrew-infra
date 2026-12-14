@@ -9,26 +9,26 @@ class Sabiql < Formula
   on_macos do
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/riii111/sabiql/releases/download/v3.3.0/sabiql-aarch64-apple-darwin.tar.gz"
-      sha256 "e59ae2e94d78aaf73ad7b21ab1a7b22e599d26627d3fcb7cf8a4a639f7431d5c"
+      url "https://github.com/riii111/sabiql/releases/download/v3.4.0/sabiql-aarch64-apple-darwin.tar.gz"
+      sha256 "124a6faa44c46d49c9da044fa732533d55443655207b521a1a9e81b3a2056224"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/riii111/sabiql/releases/download/v3.3.0/sabiql-x86_64-apple-darwin.tar.gz"
-      sha256 "1ee20e7c0a629399191b8a663bce7d19fbd0ed307e32d9c3fbe0bc15e3df1526"
+      url "https://github.com/riii111/sabiql/releases/download/v3.4.0/sabiql-x86_64-apple-darwin.tar.gz"
+      sha256 "7b996cbd3fedeb1d821740fc45ad45151a24107119f3b9674be4d22943a572df"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/riii111/sabiql/releases/download/v3.3.0/sabiql-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "1474c6215eb8477da66cddf2b396d3e6d1debd2cbc978902f364280f2be8ba82"
+      url "https://github.com/riii111/sabiql/releases/download/v3.4.0/sabiql-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "0e1abd41f4d297f1ece3b58a83d01f56841829813966f18f9460033f82264431"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/riii111/sabiql/releases/download/v3.3.0/sabiql-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "19f200283669790a93023146b3b8b978eff4ac7f744590b84aa4b28b6bef8aaf"
+      url "https://github.com/riii111/sabiql/releases/download/v3.4.0/sabiql-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "d0f19e40c258d5884be80466febad5e85720aba13ea3af6faaee066cb1c0622c"
     end
   end
 

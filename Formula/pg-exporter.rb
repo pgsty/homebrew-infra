@@ -16,26 +16,26 @@ class PgExporter < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/pg_exporter/releases/download/v1.7.2/pg_exporter-1.7.2.darwin-arm64.tar.gz"
-      sha256 "23000c407c8ae4ac3f8736bc5d28ea97515871d687d4f4208ef00fc91b5c4776"
+      url "https://github.com/pgsty/pg_exporter/releases/download/v1.8.0/pg_exporter-1.8.0.darwin-arm64.tar.gz"
+      sha256 "df90d918ac5aaddc60475e0e59e3afff982003078a5a7a17600236c33264957d"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/pg_exporter/releases/download/v1.7.2/pg_exporter-1.7.2.darwin-amd64.tar.gz"
-      sha256 "235e52d85f10c112a8611071cb2a54ca4720314ed154d12f117111ebde52b83b"
+      url "https://github.com/pgsty/pg_exporter/releases/download/v1.8.0/pg_exporter-1.8.0.darwin-amd64.tar.gz"
+      sha256 "dfb3f96fd1cfd9c33fd502d2c909a23b1cba6fd32de3a274ee0584489bb989f4"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/pg_exporter/releases/download/v1.7.2/pg_exporter-1.7.2.linux-arm64.tar.gz"
-      sha256 "793a3f77d91e10b412190d0ecc2c6fe8a292fe0186b2668bd8d2eb2312292e51"
+      url "https://github.com/pgsty/pg_exporter/releases/download/v1.8.0/pg_exporter-1.8.0.linux-arm64.tar.gz"
+      sha256 "8a83157a3642a8e01dd2615c06a5a1da06f37dbe539ff5bc94ff1a0ab4ad126d"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/pg_exporter/releases/download/v1.7.2/pg_exporter-1.7.2.linux-amd64.tar.gz"
-      sha256 "1629cd1d8e6a5e874cbbfa955f293bf177e0cef705db30f0997ac51c0226f05b"
+      url "https://github.com/pgsty/pg_exporter/releases/download/v1.8.0/pg_exporter-1.8.0.linux-amd64.tar.gz"
+      sha256 "d8b230892e5a49181296670672ce4117801cfb79f8394978e61d4538ab220804"
     end
   end
 
