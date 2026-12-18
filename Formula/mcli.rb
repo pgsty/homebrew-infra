@@ -4,7 +4,7 @@
 class Mcli < Formula
   desc "Command-line client for Silo and S3-compatible object storage"
   homepage "https://silo.pgsty.com"
-  version "2026-12-07T07-00-00Z"
+  version "2026-12-16T00-00-00Z"
   license "AGPL-3.0-or-later"
 
   livecheck do
@@ -18,26 +18,26 @@ class Mcli < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-07T07-00-00Z/mcli_20261207070000.0.0_darwin_arm64.tar.gz"
-      sha256 "467224412cd3fef0a3e3916cbbbb3e22365298fc4a1e0166583ca90842825601"
+      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-16T00-00-00Z/mcli_20261216000000.0.0_darwin_arm64.tar.gz"
+      sha256 "62e63eaddf304341e527b2a5e883b7f19fc6e548ab5dc3da6c50e215e0acca23"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-07T07-00-00Z/mcli_20261207070000.0.0_darwin_amd64.tar.gz"
-      sha256 "5d4414c8bf36b5eb21ce576e8501a1de23b46f390ad622fc04e922fdf96414d4"
+      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-16T00-00-00Z/mcli_20261216000000.0.0_darwin_amd64.tar.gz"
+      sha256 "564653efc4cc8eda6180aa49cd6f72b59da0aad6f1c9cb176420cb572fde94d1"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-07T07-00-00Z/mcli_20261207070000.0.0_linux_arm64.tar.gz"
-      sha256 "7caaa43330d92f1e66d05764ef5790b5ce85b47fbde735a5f104a0108c537fd6"
+      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-16T00-00-00Z/mcli_20261216000000.0.0_linux_arm64.tar.gz"
+      sha256 "213bbae9f492a4987a788aa32ab2eb7f79856c5579569a5559a467920159b2ed"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-07T07-00-00Z/mcli_20261207070000.0.0_linux_amd64.tar.gz"
-      sha256 "bf5702a6dd556064dc2f38860df7bb47800a5c989c93e5cc8b9a0f79c5069617"
+      url "https://github.com/pgsty/mc/releases/download/RELEASE.2026-12-16T00-00-00Z/mcli_20261216000000.0.0_linux_amd64.tar.gz"
+      sha256 "9a083bb5a9bd1658b4640f8b4f030654b2eed5332478fca8a4ace08a62ede429"
     end
   end
 

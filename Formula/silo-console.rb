@@ -16,26 +16,26 @@ class SiloConsole < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/silo-console/releases/download/v2.8.2/silo-console-darwin-arm64", using: :nounzip
-      sha256 "75eaaed843dfd2ddf0c3d93625cee8970b11c26c52e1834bd8aaef87b7be8452"
+      url "https://github.com/pgsty/silo-console/releases/download/v2.8.5/silo-console-darwin-arm64", using: :nounzip
+      sha256 "2a2236faa0b8aff767738422386f5cb27457a460d52939916e897906900584e2"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/silo-console/releases/download/v2.8.2/silo-console-darwin-amd64", using: :nounzip
-      sha256 "3d79e21f3cff3b2dc016353c9b42c3bff271066dad8d5188ae7605c04e65b67d"
+      url "https://github.com/pgsty/silo-console/releases/download/v2.8.5/silo-console-darwin-amd64", using: :nounzip
+      sha256 "862c46f0ce0ac3fbf1bbe5a2cd71cdd97bd430d0005b5e32ee8ca6cb08d6ab2f"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/silo-console/releases/download/v2.8.2/silo-console-linux-arm64", using: :nounzip
-      sha256 "569860258469a59180d0b740a719c9e4d36c4868e02fd35c5c30f39ecd83e92f"
+      url "https://github.com/pgsty/silo-console/releases/download/v2.8.5/silo-console-linux-arm64", using: :nounzip
+      sha256 "a7430d2eed2b3c64b6aa62aafb63f7f9270fce9355fdf841535fea3a59e9f82a"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/silo-console/releases/download/v2.8.2/silo-console-linux-amd64", using: :nounzip
-      sha256 "a8e04c4cf350c59b63cbe716cbd1fb6655e7c6819c22df94233a83e8919b9b9b"
+      url "https://github.com/pgsty/silo-console/releases/download/v2.8.5/silo-console-linux-amd64", using: :nounzip
+      sha256 "64e21321b5ce9131dd6d46c337bceb198412b1332173d4dcf6c8431bc42cd863"
     end
   end
 

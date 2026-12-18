@@ -4,7 +4,7 @@
 class Silo < Formula
   desc "S3-compatible object storage server maintained by PGSTY"
   homepage "https://silo.pgsty.com"
-  version "2026-12-07T07-00-00Z"
+  version "2026-12-16T00-00-00Z"
   license "AGPL-3.0-or-later"
 
   livecheck do
@@ -18,26 +18,26 @@ class Silo < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-07T07-00-00Z/silo_20261207070000.0.0_darwin_arm64.tar.gz"
-      sha256 "2c6ed8bf65fa342ee2bb839fc96a39bbc511c708958f70bc1bdde6d28001e5d6"
+      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-16T00-00-00Z/silo_20261216000000.0.0_darwin_arm64.tar.gz"
+      sha256 "3da120ec87079c9477d69433aa4b8b3c610e452ac966cc0497119dcb187ba108"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-07T07-00-00Z/silo_20261207070000.0.0_darwin_amd64.tar.gz"
-      sha256 "f01f56e7101556ec7dcbc13c3e51006b2eabec1951113589e648b93e68a9b590"
+      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-16T00-00-00Z/silo_20261216000000.0.0_darwin_amd64.tar.gz"
+      sha256 "04fba7ac1b236341e28dcca564813c22814eb4fd08cbbf30cd34278492683caf"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-07T07-00-00Z/silo_20261207070000.0.0_linux_arm64.tar.gz"
-      sha256 "106732f4e7b746cbb44ed7f28218e36b7dc25b3c80cf1062a9a66b557163b9da"
+      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-16T00-00-00Z/silo_20261216000000.0.0_linux_arm64.tar.gz"
+      sha256 "6625d50fe1468ecbf73a7fa3a9d0450962ae4f354eb99e31aeacc90b9e6446fb"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-07T07-00-00Z/silo_20261207070000.0.0_linux_amd64.tar.gz"
-      sha256 "8667a204e198a8f5fa08d1a006dd5016ae7a44e48307c50eb4dcb56153e5e9ed"
+      url "https://github.com/pgsty/silo/releases/download/RELEASE.2026-12-16T00-00-00Z/silo_20261216000000.0.0_linux_amd64.tar.gz"
+      sha256 "48145b42e519e1e0e60335e84780b490597825ca72c9ba324dc8e90cacbf61e5"
     end
   end
 
