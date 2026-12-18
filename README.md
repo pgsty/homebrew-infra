@@ -99,10 +99,18 @@ require Apple Silicon. `vip-manager` is Linux-only.
 | `sql-studio` | `sql-studio` | Multi-database terminal SQL explorer |
 | `stalwart` | `stalwart` | Mail and collaboration server |
 | `tigerbeetle` | `tigerbeetle` | Financial transactions database |
+| `tigerfs` | `tigerfs` | Mount PostgreSQL databases as filesystems |
 | `vector` | `vector` | Collect, transform, and route logs, metrics, and traces |
+| `victoria-metrics-cluster` | `vminsert`, `vmselect`, `vmstorage` | VictoriaMetrics cluster nodes |
 | `victoria-traces` | `victoria-traces` | OpenTelemetry tracing backend |
 | `vip-manager` | `vip-manager` | Manage a virtual IP based on leader state in etcd, Consul, or Patroni |
+| `vlutils` | `vlagent`, `vlogscli` | Forward logs to VictoriaLogs and run interactive queries |
+| `vmutils` | `vmagent`, `vmalert`, `vmalert-tool`, `vmauth`, `vmbackup`, `vmctl`, `vmrestore` | VictoriaMetrics monitoring, migration, and backup tools |
 | `zfs-exporter` | `zfs_exporter` | ZFS Prometheus metrics exporter |
+
+TigerFS mounts use NFS on macOS. Linux mounts need access to `/dev/fuse` and
+the system FUSE 3 mount helper. Installation does not mount a database.
+Run `tigerfs mount --help` for connection options and `--read-only`.
 
 See [CANDIDATES.md](CANDIDATES.md) for the admission rules, equivalent Core
 formula names, and projects deferred because of incomplete macOS architecture
@@ -133,8 +141,10 @@ Set production credentials before starting Silo. Run
 - The release updater ignores drafts and prereleases for every formula.
 - A source-only GitHub Release with no binary assets is skipped with a warning;
   a partially populated binary Release still blocks that Formula update.
-- A scheduled updater changes all supported platform URLs and hashes atomically and
-  opens a reviewable pull request only when versions change.
+- When releases change, the scheduled updater publishes the verified formulae
+  to `automation/formula-updates` and opens or refreshes a pull request.
+  If GitHub policy blocks PR creation, the run summary links to the comparison
+  page where a maintainer can open the PR. Branch tests still run.
 - Homebrew CI explicitly runs `style`, cross-platform `readall`, and `audit`
   against `pgsty/infra` on every push. Pull requests and automated update
   branches also install and test each formula on the runners it supports.

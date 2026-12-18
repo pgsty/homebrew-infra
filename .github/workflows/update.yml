@@ -7,6 +7,8 @@ on:
 
 permissions: {}
 
+concurrency: formula-updates
+
 defaults:
   run:
     shell: bash -xeuo pipefail {0}
@@ -15,6 +17,8 @@ jobs:
   update:
     if: github.repository == 'pgsty/homebrew-infra'
     runs-on: ubuntu-latest
+    env:
+      UPDATE_BRANCH: automation/formula-updates
     permissions:
       actions: write
       contents: write
@@ -50,12 +54,12 @@ jobs:
       - name: Verify updater invariants
         working-directory: ${{ steps.tap.outputs.path }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAP_NAME: ${{ steps.tap.outputs.name }}
         run: |
           brew style "$TAP_NAME"
           brew ruby -- test/update_formulae_test.rb
-          brew ruby -- scripts/update-formulae.rb --check
+          # Check the rendered files. A second live scan can pick up a newer release mid-run.
+          brew readall --aliases --os=linux --arch=all "$TAP_NAME"
           git diff --check
 
       - name: Audit formulae
@@ -74,33 +78,51 @@ jobs:
         run: |
           if git diff --quiet -- Formula; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "All formulae are current." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --name-only -- Formula | sed 's/^/- /' >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Set up git
         if: steps.changes.outputs.changed == 'true'
         uses: Homebrew/actions/git-user-config@a657b8b0cd35d0f65cce41fce9b24cf054b49869 # 2026.08.24.1
 
-      - name: Create or refresh update pull request
+      - name: Publish the update branch
         if: steps.changes.outputs.changed == 'true'
         working-directory: ${{ steps.tap.outputs.path }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          UPDATE_BRANCH: automation/formula-updates
         run: |
           git switch -C "$UPDATE_BRANCH"
           git add Formula
           git commit -m "chore: update Homebrew formulae"
-          git push --force origin "HEAD:refs/heads/$UPDATE_BRANCH"
+          git push --force-with-lease origin "HEAD:refs/heads/$UPDATE_BRANCH"
 
-          pull_request=$(gh pr list --state open --head "$UPDATE_BRANCH" --json number --jq '.[0].number // empty')
+      - name: Create or refresh update pull request
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pull_request=$(gh pr list --state open --base main --head "$UPDATE_BRANCH" --json url --jq '.[0].url // empty')
           if [[ -z "$pull_request" ]]; then
-            gh pr create \
-              --base main \
-              --head "$UPDATE_BRANCH" \
-              --title "chore: update Homebrew formulae" \
-              --body "Automated atomic refresh of PGSTY release URLs and SHA-256 digests. The update job completed updater tests, Homebrew style checks, and strict online audits before opening this pull request."
+            error_log="$RUNNER_TEMP/create-pr.log"
+            if ! pull_request=$(gh pr create --base main --head "$UPDATE_BRANCH" \
+                --title "chore: update Homebrew formulae" \
+                --body "Refresh release URLs and SHA-256 digests after updater tests, Homebrew style checks and strict online audits." 2>"$error_log"); then
+              cat "$error_log" >&2
+              if ! grep -Fq "GitHub Actions is not permitted to create or approve pull requests" "$error_log"; then
+                exit 1
+              fi
+              compare="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$UPDATE_BRANCH?expand=1"
+              echo "::warning::GitHub policy blocked automatic PR creation. Open the PR at $compare"
+              echo "[Create the update PR manually]($compare)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
           fi
+          echo "[Review the update PR]($pull_request)" >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Test the update branch
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
           gh workflow run tests.yml --ref "$UPDATE_BRANCH" --field smoke=true

@@ -1,7 +1,7 @@
 # Infra package admission
 
 This file records the assessment of the `pgsty/infra-pkg` catalog for Homebrew
-distribution, including the platform exceptions added on 2026-12-12.
+distribution.
 
 ## Admission contract
 
@@ -64,6 +64,17 @@ native archives and SHA-256 digests and has no equivalent Core formula. Its
 repository catalog preview runs without a database; extension builds require
 a supported Linux builder, while the local catalog server requires PostgreSQL.
 
+The 2026-12-18 intake adds four projects with binaries for all four platforms.
+
+- `vmutils` and `victoria-metrics-cluster` share a VictoriaMetrics release.
+  The cluster archives have a `-cluster` suffix. Core's `victoriametrics` ships
+  the single-node server.
+- `vlutils` installs `vlagent` and `vlogscli` from VictoriaLogs. The server is
+  available separately as `victorialogs` in Core.
+- `tigerfs` uses NFS on macOS and FUSE on Linux. Linux mounts need access to
+  `/dev/fuse` and the system FUSE 3 mount helper. The formula checks version
+  and mount help without mounting a database or installing agent skills.
+
 ## Already covered by Homebrew
 
 These `infra-pkg` projects have a Homebrew Core Formula or default Cask and are
@@ -96,8 +107,6 @@ name is therefore part of its installation contract.
   both `timescaledb-tune` and `timescaledb-parallel-copy` are x86_64 binaries.
 - `pgrundev/pgsync`: v0.1.1 is marked prerelease. Core's `pgsync` is the unrelated
   `ankane/pgsync`; it does not cover this project.
-- `tigerfs`: native binaries exist, but the FUSE runtime and macOS kernel/system
-  extension contract needs a separate installation and CI design.
 - `promscale`: upstream is discontinued and the retained release is obsolete.
 - Grafana datasource plugins are distributed through Grafana's plugin manager,
   rather than installed as standalone commands.

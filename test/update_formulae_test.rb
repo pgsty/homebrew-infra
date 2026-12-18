@@ -29,7 +29,8 @@ class UpdateFormulaeTest
       agentsview alertmanager barn blackbox-exporter headscale kafka-exporter kes loki-canary mcli mongodb-exporter
       mtail mysqld-exporter nginx-exporter pg-exporter pg-timetable pgbackrest-exporter pgbot pgext pggo pgschema
       pgterm pig pushgateway redis-exporter rustfs
-      sabiql silo silo-console sow sql-studio stalwart tigerbeetle vector victoria-traces vip-manager zfs-exporter
+      sabiql silo silo-console sow sql-studio stalwart tigerbeetle tigerfs vector victoria-metrics-cluster
+      victoria-traces vip-manager vlutils vmutils zfs-exporter
     ]
     assert_equal expected.sort, configs.keys.sort
   end
@@ -131,6 +132,7 @@ class UpdateFormulaeTest
 
     assert_equal "v0.24.0", client.latest_release(config).fetch("tag_name")
 
+    client = PgstyInfra::GitHubClient.new(token: "test")
     client.define_singleton_method(:get_json) do |_uri|
       [
         { "tag_name" => "v0.25.0", "assets" => complete_assets.first(1) },
@@ -140,6 +142,7 @@ class UpdateFormulaeTest
     # A partial upload must reach the strict platform checks, not fall back.
     assert_equal "v0.25.0", client.latest_release(config).fetch("tag_name")
 
+    client = PgstyInfra::GitHubClient.new(token: "test")
     client.define_singleton_method(:get_json) do |_uri|
       [{ "tag_name" => "v0.25.0", "assets" => [] }]
     end
@@ -296,21 +299,60 @@ class UpdateFormulaeTest
     end
   end
 
-  def test_limited_platform_releases_require_every_supported_asset
+  def test_victoriametrics_formulae_share_one_release_per_run
+    client = PgstyInfra::GitHubClient.new(token: "test")
+    requests = []
+    client.define_singleton_method(:get_json) do |uri|
+      requests << uri.path
+      [{ "tag_name" => "v1.0.#{requests.length}", "assets" => [{}] }]
+    end
+
+    %w[vmutils victoria-metrics-cluster vlutils].zip(%w[v1.0.1 v1.0.1 v1.0.2]).each do |name, tag|
+      assert_equal tag, client.latest_release(configs.fetch(name)).fetch("tag_name")
+    end
+    assert_equal %w[/repos/VictoriaMetrics/VictoriaMetrics/releases /repos/VictoriaMetrics/VictoriaLogs/releases],
+                 requests
+  end
+
+  def test_releases_require_every_supported_asset
     releases = {
-      "rustfs"      => ["9.8.7", %w[
+      "rustfs"                   => ["9.8.7", %w[
         rustfs-macos-aarch64-v9.8.7.zip
         rustfs-linux-aarch64-musl-v9.8.7.zip
         rustfs-linux-x86_64-musl-v9.8.7.zip
       ]],
-      "vector"      => ["v9.8.7", %w[
+      "tigerfs"                  => ["v9.8.7", %w[
+        tigerfs_Darwin_arm64.tar.gz
+        tigerfs_Darwin_x86_64.tar.gz
+        tigerfs_Linux_arm64.tar.gz
+        tigerfs_Linux_x86_64.tar.gz
+      ]],
+      "vector"                   => ["v9.8.7", %w[
         vector-9.8.7-arm64-apple-darwin.tar.gz
         vector-9.8.7-aarch64-unknown-linux-musl.tar.gz
         vector-9.8.7-x86_64-unknown-linux-musl.tar.gz
       ]],
-      "vip-manager" => ["v9.8.7", %w[
+      "victoria-metrics-cluster" => ["v9.8.7", %w[
+        victoria-metrics-darwin-arm64-v9.8.7-cluster.tar.gz
+        victoria-metrics-darwin-amd64-v9.8.7-cluster.tar.gz
+        victoria-metrics-linux-arm64-v9.8.7-cluster.tar.gz
+        victoria-metrics-linux-amd64-v9.8.7-cluster.tar.gz
+      ]],
+      "vip-manager"              => ["v9.8.7", %w[
         vip-manager_9.8.7_Linux_arm64.tar.gz
         vip-manager_9.8.7_Linux_x86_64.tar.gz
+      ]],
+      "vlutils"                  => ["v9.8.7", %w[
+        vlutils-darwin-arm64-v9.8.7.tar.gz
+        vlutils-darwin-amd64-v9.8.7.tar.gz
+        vlutils-linux-arm64-v9.8.7.tar.gz
+        vlutils-linux-amd64-v9.8.7.tar.gz
+      ]],
+      "vmutils"                  => ["v9.8.7", %w[
+        vmutils-darwin-arm64-v9.8.7.tar.gz
+        vmutils-darwin-amd64-v9.8.7.tar.gz
+        vmutils-linux-arm64-v9.8.7.tar.gz
+        vmutils-linux-amd64-v9.8.7.tar.gz
       ]],
     }
     client = PgstyInfra::GitHubClient.new(token: "test")

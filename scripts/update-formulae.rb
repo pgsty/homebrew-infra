@@ -103,6 +103,12 @@ module PgstyInfra
       end
     end
 
+    def victoria_asset(binary, suffix: "")
+      lambda do |tag, platform|
+        "#{binary}-#{platform.os}-#{platform.arch}-#{tag}#{suffix}.tar.gz"
+      end
+    end
+
     def configs
       @configs ||= [
         FormulaConfig.new(
@@ -495,6 +501,19 @@ module PgstyInfra
           end,
         ),
         FormulaConfig.new(
+          name:             "tigerfs",
+          repo:             "timescale/tigerfs",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          asset_proc:       lambda do |_tag, platform|
+            arch = platform.amd64? ? "x86_64" : "arm64"
+            "tigerfs_#{platform.os.capitalize}_#{arch}.tar.gz"
+          end,
+        ),
+        FormulaConfig.new(
           name:             "vector",
           repo:             "vectordotdev/vector",
           tag_pattern:      SEMVER_TAG,
@@ -510,6 +529,16 @@ module PgstyInfra
           end,
         ),
         FormulaConfig.new(
+          name:             "victoria-metrics-cluster",
+          repo:             "VictoriaMetrics/VictoriaMetrics",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          asset_proc:       victoria_asset("victoria-metrics", suffix: "-cluster"),
+        ),
+        FormulaConfig.new(
           name:             "victoria-traces",
           repo:             "VictoriaMetrics/VictoriaTraces",
           tag_pattern:      SEMVER_TAG,
@@ -517,9 +546,7 @@ module PgstyInfra
           nounzip:          false,
           explicit_version: false,
           version_proc:     method(:semver_version),
-          asset_proc:       lambda do |tag, platform|
-            "victoria-traces-#{platform.os}-#{platform.arch}-v#{semver_version(tag)}.tar.gz"
-          end,
+          asset_proc:       victoria_asset("victoria-traces"),
         ),
         FormulaConfig.new(
           name:             "vip-manager",
@@ -534,6 +561,26 @@ module PgstyInfra
             arch = platform.amd64? ? "x86_64" : "arm64"
             "vip-manager_#{semver_version(tag)}_Linux_#{arch}.tar.gz"
           end,
+        ),
+        FormulaConfig.new(
+          name:             "vlutils",
+          repo:             "VictoriaMetrics/VictoriaLogs",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          asset_proc:       victoria_asset("vlutils"),
+        ),
+        FormulaConfig.new(
+          name:             "vmutils",
+          repo:             "VictoriaMetrics/VictoriaMetrics",
+          tag_pattern:      SEMVER_TAG,
+          allow_prerelease: false,
+          nounzip:          false,
+          explicit_version: false,
+          version_proc:     method(:semver_version),
+          asset_proc:       victoria_asset("vmutils"),
         ),
         FormulaConfig.new(
           name:             "zfs-exporter",
@@ -558,9 +605,16 @@ module PgstyInfra
 
     def initialize(token: ENV["GITHUB_TOKEN"] || ENV["GH_TOKEN"] || ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", nil))
       @token = token || authenticated_gh_token
+      @releases = {}
     end
 
     def latest_release(config)
+      # Keep packages from the same release (e.g. vmutils and the cluster) in sync.
+      key = [config.repo, config.tag_pattern, config.version_proc, config.allow_prerelease]
+      @releases[key] ||= select_release(config)
+    end
+
+    def select_release(config)
       uri = URI("#{API_ROOT}/repos/#{config.repo}/releases?per_page=100")
       releases = get_json(uri)
       raise Error, "GitHub returned a non-array release list for #{config.repo}" unless releases.is_a?(Array)
@@ -592,6 +646,7 @@ module PgstyInfra
 
       release
     end
+    private :select_release
 
     def sha256(asset, existing_url:, existing_sha:)
       digest = asset["digest"].to_s

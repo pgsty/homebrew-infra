@@ -93,10 +93,18 @@ arm64 和 x86_64 Linux。`rustfs` 和 `vector` 在 macOS 上仅支持 Apple Sili
 | `sql-studio` | `sql-studio` | 多数据库终端 SQL 浏览器 |
 | `stalwart` | `stalwart` | 邮件与协作服务器 |
 | `tigerbeetle` | `tigerbeetle` | 金融交易数据库 |
+| `tigerfs` | `tigerfs` | 将 PostgreSQL 数据库挂载为文件系统 |
 | `vector` | `vector` | 采集、转换和转发日志、指标与链路追踪数据 |
+| `victoria-metrics-cluster` | `vminsert`, `vmselect`, `vmstorage` | VictoriaMetrics 集群的写入、查询和存储节点 |
 | `victoria-traces` | `victoria-traces` | OpenTelemetry 链路追踪后端 |
 | `vip-manager` | `vip-manager` | 根据 etcd、Consul 或 Patroni 中的主节点状态管理虚拟 IP |
+| `vlutils` | `vlagent`, `vlogscli` | VictoriaLogs 日志转发和交互式查询工具 |
+| `vmutils` | `vmagent`, `vmalert`, `vmalert-tool`, `vmauth`, `vmbackup`, `vmctl`, `vmrestore` | VictoriaMetrics 监控、迁移与备份工具 |
 | `zfs-exporter` | `zfs_exporter` | ZFS Prometheus 指标导出器 |
+
+TigerFS 在 macOS 上使用 NFS 挂载，在 Linux 上需要访问 `/dev/fuse` 并使用系统的
+FUSE 3 挂载工具。安装时不会挂载数据库。运行 `tigerfs mount --help` 可查看连接方式
+与只读挂载选项 `--read-only`。
 
 准入标准、Homebrew Core 等价名称以及因 macOS 架构不完整或额外内核/运行时依赖
 而暂缓的项目，详见 [CANDIDATES.md](CANDIDATES.md)。
@@ -126,7 +134,8 @@ brew services stop pgsty/infra/silo
 - 发布自动更新器对所有配方均忽略 Draft 与 prerelease。
 - 没有任何二进制附件的源码型 GitHub Release 会发出警告并跳过；有部分二进制
   但缺少配方声明支持的平台时，更新器会报错并停止更新。
-- 定时任务以原子方式同时更新所有受支持平台的 URL 与摘要，仅在版本变化时创建 PR。
+- 定时任务发现更新后，将校验过的配方推送到 `automation/formula-updates` 并创建或刷新 PR。
+  如果 GitHub 策略禁止自动创建 PR，任务摘要会给出手动创建 PR 的链接，分支测试照常运行。
 - Homebrew CI 在每次推送时对 `pgsty/infra` 显式执行 `style`、跨平台
   `readall` 与 `audit`。PR 和自动更新分支还会在各平台上安装、测试该平台支持的所有配方。
 

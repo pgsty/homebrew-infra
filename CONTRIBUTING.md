@@ -29,6 +29,17 @@ brew ruby -- scripts/update-formulae.rb --check
 brew ruby -- scripts/update-formulae.rb --formula pig
 ```
 
+The daily job selects each upstream release once per channel. It loads and
+audits the rendered formulae without fetching a second set of release tags.
+When there are changes, it updates `automation/formula-updates`, opens or
+refreshes a PR against `main`, and dispatches the branch tests.
+
+Automatic PR creation requires **Allow GitHub Actions to create and approve
+pull requests** in the organization and repository Actions settings. The
+workflow only creates PRs. If GitHub explicitly blocks creation, use the
+comparison link in the job summary to open the PR. Branch tests still run.
+Other GitHub errors fail the job.
+
 Barn's prebuilt formula is part of `PgstyInfra::Catalog`. From 1.0.0 it follows
 the stable release channel and excludes drafts and prereleases, while still
 requiring all four platform assets. Plain versions such as `1.0.0` use
