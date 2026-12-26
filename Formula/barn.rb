@@ -14,7 +14,7 @@ class Barn < Formula
     on_arm do
       # update: darwin_arm64
       url "https://github.com/pgsty/barn/releases/download/v1.8.0/barn_1.8.0_darwin_arm64.tar.gz"
-      sha256 "c934be35f5d005f2c15a1f541331ca8a0a322dfb8d86e2d315e1706d4c25b294"
+      sha256 "efe7603db1cd6d7f4ec99640197d9e1fb43619e911053c2fa372599c99fc0c91"
     end
     on_intel do
       # update: darwin_amd64
