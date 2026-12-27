@@ -16,26 +16,26 @@ class Vmutils < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.158.0/vmutils-darwin-arm64-v1.158.0.tar.gz"
-      sha256 "e699be2f47038eb84fae86b44e00a74132e7cddbc85656c87cf5d4ac70865438"
+      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.159.0/vmutils-darwin-arm64-v1.159.0.tar.gz"
+      sha256 "32ba26ff32e22fe8221285e1d31672d1b8af59ff39ffc06f25c4b72edcc527d4"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.158.0/vmutils-darwin-amd64-v1.158.0.tar.gz"
-      sha256 "b2c5a5638d76b5be0c47463366655f40cfdada4a5af4642c58982675e0ae8227"
+      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.159.0/vmutils-darwin-amd64-v1.159.0.tar.gz"
+      sha256 "2ea36da22fba791a1a571b947155d1a95aa3dc47af4e08eeebb511f60ecdf3c1"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.158.0/vmutils-linux-arm64-v1.158.0.tar.gz"
-      sha256 "f7f397cc13a1e7da64acf979ee78efd446d87ecc9a3988451317c3481c590b72"
+      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.159.0/vmutils-linux-arm64-v1.159.0.tar.gz"
+      sha256 "314c108d5858f5c8e1d5c3fa21cfb2fb77594374926ad0a9c646b921cdf26b16"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.158.0/vmutils-linux-amd64-v1.158.0.tar.gz"
-      sha256 "1da7a2f0011b1ef80dce5b5fd58e5b1d9f864088802785ba63b7d92f950b5334"
+      url "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/download/v1.159.0/vmutils-linux-amd64-v1.159.0.tar.gz"
+      sha256 "e1a46285b8336b9f626a4e4291c8dc51d690f69e2dc7405bc6c14ec052c8715b"
     end
   end
 

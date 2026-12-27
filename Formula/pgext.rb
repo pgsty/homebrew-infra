@@ -16,26 +16,26 @@ class Pgext < Formula
 
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgsty/pgext/releases/download/v1.11.2/pgext-v1.11.2.darwin-arm64.tar.gz"
-      sha256 "ab5aa5d179482e97c9dd584b97e78f8da66006c0fd687f864f96fac9687a9f46"
+      url "https://github.com/pgsty/pgext/releases/download/v1.12.0/pgext-v1.12.0.darwin-arm64.tar.gz"
+      sha256 "009a9a5af678d3be78b8b389663ba7029c96aae96de7b4179a42c95ff159f6c8"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgsty/pgext/releases/download/v1.11.2/pgext-v1.11.2.darwin-amd64.tar.gz"
-      sha256 "77225cd08e111d7874898e8a9ae30ab8e99fa2ad48ee3183b5b0be46ae526f6b"
+      url "https://github.com/pgsty/pgext/releases/download/v1.12.0/pgext-v1.12.0.darwin-amd64.tar.gz"
+      sha256 "f8280096cfa5fc7dd3d257a8b61cc968421a1067ff5cf248361087588f688068"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgsty/pgext/releases/download/v1.11.2/pgext-v1.11.2.linux-arm64.tar.gz"
-      sha256 "6481a05464658b3da39503c8a5c1d4c4bd7ae5d7e80a24dbfa19e79545061619"
+      url "https://github.com/pgsty/pgext/releases/download/v1.12.0/pgext-v1.12.0.linux-arm64.tar.gz"
+      sha256 "76d0db9bf1e53abe40713803b3d3d0a8c4e0a4d0e402963bd72ee690c38049ac"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgsty/pgext/releases/download/v1.11.2/pgext-v1.11.2.linux-amd64.tar.gz"
-      sha256 "67d7a6bf3e085f700053f7545cdc2268398400dadb0b26acbdade019b7484ea8"
+      url "https://github.com/pgsty/pgext/releases/download/v1.12.0/pgext-v1.12.0.linux-amd64.tar.gz"
+      sha256 "d964f3187eb6746aaa82bc9dcd88e759d530f26c4692ff7a6b76d0ab32013640"
     end
   end
 
