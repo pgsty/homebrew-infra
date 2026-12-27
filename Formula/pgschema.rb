@@ -9,26 +9,26 @@ class Pgschema < Formula
   on_macos do
     on_arm do
       # update: darwin_arm64
-      url "https://github.com/pgplex/pgschema/releases/download/v2.0.2/pgschema-2.0.2-darwin-arm64", using: :nounzip
-      sha256 "f213b4bee1e613dd9be17fbe958b5e19ba751ee1e3400e0a176312728c5b3029"
+      url "https://github.com/pgplex/pgschema/releases/download/v2.1.0/pgschema-2.1.0-darwin-arm64", using: :nounzip
+      sha256 "1d76be0108db84b60ddebcb9fced89cc38fa4f0ed20d31099ce9465422468359"
     end
     on_intel do
       # update: darwin_amd64
-      url "https://github.com/pgplex/pgschema/releases/download/v2.0.2/pgschema-2.0.2-darwin-amd64", using: :nounzip
-      sha256 "a69a3b4bbfce5bb2906c4cf8c237969ef5ebe547489895b91c90a69e09dfff35"
+      url "https://github.com/pgplex/pgschema/releases/download/v2.1.0/pgschema-2.1.0-darwin-amd64", using: :nounzip
+      sha256 "68eb6131b0a3b3c31dffc6b0f58ee519bb8404f8a1df5ea4dbee0ae897991b2e"
     end
   end
 
   on_linux do
     on_arm do
       # update: linux_arm64
-      url "https://github.com/pgplex/pgschema/releases/download/v2.0.2/pgschema-2.0.2-linux-arm64", using: :nounzip
-      sha256 "ae4149ded4920f99b484dbdbe39542828aa3306c8d8ec4c5416874a446f91ee7"
+      url "https://github.com/pgplex/pgschema/releases/download/v2.1.0/pgschema-2.1.0-linux-arm64", using: :nounzip
+      sha256 "a9282a5e2ae1cc6a8de36414313eff2661c295f8def4a602ea14918ba35c4e72"
     end
     on_intel do
       # update: linux_amd64
-      url "https://github.com/pgplex/pgschema/releases/download/v2.0.2/pgschema-2.0.2-linux-amd64", using: :nounzip
-      sha256 "6cb796263b7b1ea52f56c423486852d0c6ca4fbeb5601a776b5162e1150144fc"
+      url "https://github.com/pgplex/pgschema/releases/download/v2.1.0/pgschema-2.1.0-linux-amd64", using: :nounzip
+      sha256 "22f545f8674cfb842cc0ce781513633e885d0fb0542f9757dafd0aacbaaa970d"
     end
   end
 
